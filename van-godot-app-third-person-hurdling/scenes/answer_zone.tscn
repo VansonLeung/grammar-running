@@ -1,0 +1,40 @@
+[gd_scene load_steps=5 format=3 uid="uid://c4xqy8jh5whck"]
+
+[ext_resource type="Script" uid="uid://dgkcbh7l84ptq" path="res://scripts/answer_zone.gd" id="1_answer"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aura"]
+transparency = 1
+albedo_color = Color(0, 1, 0, 0.3)
+emission_enabled = true
+emission = Color(0, 1, 0, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_aura"]
+material = SubResource("StandardMaterial3D_aura")
+top_radius = 1.5
+bottom_radius = 1.5
+height = 2.5
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_trigger"]
+height = 3.0
+radius = 1.5
+
+[node name="AnswerZone" type="Area3D" groups=["answer_zone"]]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_answer")
+
+[node name="AuraMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+mesh = SubResource("CylinderMesh_aura")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("CylinderShape3D_trigger")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+pixel_size = 0.015
+billboard = 1
+text = "Answer"
+font_size = 48

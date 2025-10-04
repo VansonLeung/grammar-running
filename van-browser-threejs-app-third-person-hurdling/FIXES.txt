@@ -1,0 +1,37 @@
+✅ FIXED: Camera & Track Issues on Both Three.js Projects
+==========================================================
+
+## Issues Fixed:
+1. Track not visible on start screen (camera positioned incorrectly)
+2. Violent/dramatic camera movement on restart (camera not resetting)
+
+## Solution Applied to Both Projects:
+
+### Browser Version:
+Files modified:
+- game.js - Added camera reset() method and initial position storage
+- gamemanager.js - Added cameraController parameter and call reset() on restart
+
+Changes:
+✓ CameraController now stores initialPosition and initialLookAt
+✓ reset() method restores camera to initial position
+✓ Camera resets smoothly when game restarts
+✓ Track is now visible on start screen
+
+### Vite Three.js Version:
+Files modified:
+- src/CameraController.js - Added reset() method and initial position storage
+- src/main.js - Pass cameraController to GameManager
+- src/GameManager.js - Added cameraController parameter and call reset() on restart
+
+Changes:
+✓ CameraController now stores initialPosition and initialLookAt
+✓ reset() method restores camera to initial position
+✓ Camera resets smoothly when game restarts
+✓ Track is now visible on start screen
+
+## Technical Details:
+- Camera starts at position (0, 5, 8) looking at (0, 1.5, -5)
+- On game restart, camera position is reset to initial values
+- Prevents violent lerp movement from far-away position back to player
+- Track segments are now visible in background on start screen

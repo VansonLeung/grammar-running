@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grammar Runner 3D</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            background: #000;
+        }
+
+        #canvas-container {
+            width: 100vw;
+            height: 100vh;
+        }
+
+        #ui-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        #hud {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        #score-label, #lives-label {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        #question-label {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 32px;
+            font-weight: bold;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 20px 40px;
+            border-radius: 10px;
+            min-width: 400px;
+        }
+
+        #start-panel {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.95);
+            padding: 50px 60px;
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+            pointer-events: auto;
+            max-width: 500px;
+        }
+
+        #start-panel h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #44ff44;
+        }
+
+        #start-panel p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            color: #ddd;
+        }
+
+        #start-button {
+            font-size: 28px;
+            padding: 20px 50px;
+            background: #44ff44;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(68, 255, 68, 0.4);
+        }
+
+        #start-button:hover {
+            background: #66ff66;
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(68, 255, 68, 0.6);
+        }
+
+        .instructions-hint {
+            margin-top: 25px;
+            font-size: 16px;
+            color: #aaa;
+        }
+
+        #game-over-panel {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+            display: none;
+            pointer-events: auto;
+        }
+
+        #game-over-panel h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #ff4444;
+        }
+
+        #final-score-label {
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+        #restart-button {
+            font-size: 24px;
+            padding: 15px 40px;
+            background: #44ff44;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        #restart-button:hover {
+            background: #66ff66;
+        }
+
+        #instructions {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 18px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div id="canvas-container"></div>
+
+    <div id="ui-overlay">
+        <div id="hud">
+            <div id="score-label">Score: 0</div>
+            <div id="lives-label">Lives: 3</div>
+            <div id="question-label"></div>
+        </div>
+
+        <div id="start-panel">
+            <h1>Grammar Runner 3D</h1>
+            <p>Answer grammar questions while running!</p>
+            <button id="start-button">Start Game</button>
+            <div class="instructions-hint">Use A/D or Arrow Keys to switch lanes</div>
+        </div>
+
+        <div id="game-over-panel">
+            <h1>GAME OVER</h1>
+            <div id="final-score-label">Final Score: 0</div>
+            <button id="restart-button">Restart</button>
+        </div>
+
+        <div id="instructions">
+            Use A/D or Arrow Keys to switch lanes
+        </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

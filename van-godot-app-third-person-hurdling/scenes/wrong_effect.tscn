@@ -1,0 +1,82 @@
+[gd_scene load_steps=8 format=3 uid="uid://dwxqy8jh5whck"]
+
+[sub_resource type="Curve" id="Curve_wrong_scale"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.5, 0.8), 0.0, 0.0, 0, 0, Vector2(1, 0.2), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_wrong_scale"]
+curve = SubResource("Curve_wrong_scale")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wrong"]
+emission_shape = 1
+emission_sphere_radius = 1.5
+particle_flag_align_y = true
+direction = Vector3(0, 1, 0)
+spread = 60.0
+initial_velocity_min = 6.0
+initial_velocity_max = 10.0
+angular_velocity_min = -360.0
+angular_velocity_max = 360.0
+radial_velocity_min = 1.0
+radial_velocity_max = 3.0
+gravity = Vector3(0, -8, 0)
+damping_min = 0.5
+damping_max = 1.5
+scale_min = 0.4
+scale_max = 1.0
+scale_curve = SubResource("CurveTexture_wrong_scale")
+color = Color(1, 0.2, 0, 1)
+hue_variation_min = -0.15
+hue_variation_max = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wrong"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.2, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wrong"]
+material = SubResource("StandardMaterial3D_wrong")
+size = Vector3(0.25, 0.25, 0.25)
+
+[sub_resource type="Animation" id="Animation_wrong"]
+resource_name = "flash"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Light:light_energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 4.0, 2.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wrong"]
+_data = {
+"flash": SubResource("Animation_wrong")
+}
+
+[node name="WrongEffect" type="Node3D"]
+
+[node name="Particles" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 50
+lifetime = 1.2
+one_shot = true
+explosiveness = 0.9
+randomness = 0.4
+process_material = SubResource("ParticleProcessMaterial_wrong")
+draw_pass_1 = SubResource("BoxMesh_wrong")
+
+[node name="Light" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.2, 0, 1)
+light_energy = 0.0
+omni_range = 5.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_wrong")
+}

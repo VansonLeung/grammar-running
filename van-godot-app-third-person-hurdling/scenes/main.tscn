@@ -1,0 +1,58 @@
+[gd_scene load_steps=10 format=3 uid="uid://cnxqy8jh5whck"]
+
+[ext_resource type="PackedScene" uid="uid://b2xqy8jh5whck" path="res://scenes/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://d3xqy8jh5whck" path="res://scenes/camera_rig.tscn" id="2_camera"]
+[ext_resource type="Script" uid="uid://c7n47clypgpry" path="res://scripts/track_manager.gd" id="3_track"]
+[ext_resource type="Script" uid="uid://cfkhp0t31rbr7" path="res://scripts/game_manager.gd" id="4_game"]
+[ext_resource type="Script" uid="uid://q66c6yb5wtwb" path="res://scripts/question_manager.gd" id="5_question"]
+[ext_resource type="PackedScene" uid="uid://b8xqy8jh5whck" path="res://scenes/ui.tscn" id="6_ui"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
+sky_top_color = Color(0.4, 0.6, 0.9, 1)
+sky_horizon_color = Color(0.7, 0.85, 0.95, 1)
+ground_bottom_color = Color(0.3, 0.35, 0.4, 1)
+ground_horizon_color = Color(0.65, 0.75, 0.8, 1)
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("ProceduralSkyMaterial_1")
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+sky = SubResource("Sky_1")
+ambient_light_source = 3
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_sky_contribution = 0.5
+tonemap_mode = 2
+ssao_enabled = true
+glow_enabled = true
+glow_intensity = 0.3
+glow_strength = 0.8
+glow_bloom = 0.1
+
+[node name="Main" type="Node3D"]
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+
+[node name="CameraRig" parent="." instance=ExtResource("2_camera")]
+
+[node name="TrackManager" type="Node3D" parent="."]
+script = ExtResource("3_track")
+
+[node name="GameManager" type="Node" parent="."]
+script = ExtResource("4_game")
+
+[node name="QuestionManager" type="Node" parent="GameManager"]
+script = ExtResource("5_question")
+
+[node name="CorrectSound" type="AudioStreamPlayer" parent="GameManager"]
+
+[node name="WrongSound" type="AudioStreamPlayer" parent="GameManager"]
+
+[node name="UI" parent="." instance=ExtResource("6_ui")]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, -0.75, 0.433013, 0, 10, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")

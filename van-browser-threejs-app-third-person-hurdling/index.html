@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grammar Runner 3D</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="canvas-container"></div>
+
+    <div id="ui-overlay">
+        <div id="hud">
+            <div id="score-label">Score: 0</div>
+            <div id="lives-label">Lives: 3</div>
+            <div id="question-label"></div>
+        </div>
+
+        <div id="start-panel">
+            <h1>Grammar Runner 3D</h1>
+            <p>Answer grammar questions while running!</p>
+            <button id="start-button">Start Game</button>
+            <div class="instructions-hint">Use A/D or Arrow Keys to switch lanes</div>
+        </div>
+
+        <div id="game-over-panel">
+            <h1>GAME OVER</h1>
+            <div id="final-score-label">Final Score: 0</div>
+            <button id="restart-button">Restart</button>
+        </div>
+
+        <div id="instructions">
+            Use A/D or Arrow Keys to switch lanes
+        </div>
+    </div>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+        }
+    }
+    </script>
+    <script type="module" src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+✅ FIXES APPLIED - Camera & Track Issues
+========================================
+
+## Issues:
+1. Track not visible on start screen
+2. Violent/dramatic camera movement on restart
+
+## Root Causes:
+1. Camera lookAt was pointing at (0, 1.5, -5) instead of player/track origin
+2. Track updates only ran when game was active (paused check blocked it)
+3. Camera not resetting position on game restart
+
+## Solutions Applied:
+
+### Browser Version (index.html)
+Files modified:
+- game.js
+
+Changes:
+✓ Camera initial lookAt changed from (0, 1.5, -5) to (0, 0, 0)
+✓ Track manager update moved outside pause check - always runs
+✓ Camera reset() method properly restores initial position
+✓ Camera controller passed to GameManager for proper reset
+
+### Vite Three.js Version
+Files modified:
+- src/CameraController.js
+- src/main.js
+- src/GameManager.js
+
+Changes:
+✓ Camera initial lookAt changed from (0, 1.5, -5) to (0, 0, 0)
+✓ Track manager update moved outside pause check - always runs
+✓ Camera reset() method properly restores initial position
+✓ Camera controller passed to GameManager for proper reset
+
+## How It Works Now:
+1. **Start Screen**: 
+   - Camera at (0, 5, 8) looking at (0, 0, 0)
+   - Track continuously updates and is visible
+   - Player visible in center
+
+2. **During Gameplay**:
+   - Camera smoothly follows player with lerp
+   - Track segments spawn/despawn as normal
+
+3. **On Restart**:
+   - Camera immediately resets to (0, 5, 8) → (0, 0, 0)
+   - No violent lerp from far-away position
+   - Track remains visible during transition
+   - Smooth return to start screen
+
+## Testing:
+✓ Open index.html in browser - track visible on start
+✓ Click "Start Game" - game begins smoothly
+✓ Play until game over
+✓ Click "Restart" - returns to start screen smoothly
+✓ No camera jumping or violent movement

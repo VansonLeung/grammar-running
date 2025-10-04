@@ -1,0 +1,38 @@
+[gd_scene load_steps=4 format=3 uid="uid://ckv3xqy8jh5wh"]
+
+[ext_resource type="Script" uid="uid://vyltaqtkggqq" path="res://scripts/track_segment.gd" id="1_track"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_track"]
+albedo_color = Color(0.8, 0.2, 0.15, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_line"]
+roughness = 0.7
+
+[node name="TrackSegment" type="Node3D"]
+script = ExtResource("1_track")
+
+[node name="TrackSurface" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.171387, -0.05, -98.7431)
+size = Vector3(74.2295, 0.1, 328.018)
+material = SubResource("StandardMaterial3D_track")
+
+[node name="LeftLine" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 26.3678, -5.964, 0.01, 0)
+size = Vector3(0.15, 0.02, 20)
+material = SubResource("StandardMaterial3D_line")
+
+[node name="CenterLeftLine" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 26.3678, -2, 0.01, 0)
+size = Vector3(0.1, 0.02, 20)
+material = SubResource("StandardMaterial3D_line")
+
+[node name="CenterRightLine" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 26.3678, 2, 0.01, 0)
+size = Vector3(0.1, 0.02, 20)
+material = SubResource("StandardMaterial3D_line")
+
+[node name="RightLine" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 26.3678, 6.00129, 0.01, 0)
+size = Vector3(0.15, 0.02, 20)
+material = SubResource("StandardMaterial3D_line")

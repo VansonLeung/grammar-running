@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://b2xqy8jh5whck"]
+
+[ext_resource type="Script" uid="uid://de3rr0libefte" path="res://scripts/player.gd" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://runner3d" path="res://scenes/runner_character.tscn" id="2_runner"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.4
+height = 1.8
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_player")
+
+[node name="RunnerCharacter" parent="." instance=ExtResource("2_runner")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_player")
+
+[node name="AnswerDetector" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AnswerDetector"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_player")
